@@ -1,1 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Personal portfolio of Your Name — showcasing work, skills, and contact information.">
 
+  <!-- Fonts (system stack for performance; replace with Google Fonts if you like) -->
+  <style>
+    :root{
+      --bg: #0b0f14;
+      --bg-soft: #0f141b;
+      --text: #e6edf3;
+      --muted: #9bb1c9;
+      --accent: #7c3aed;   /* purple */
+      --accent-2: #22d3ee; /* cyan */
+      --btn-text: #0b0f14;
+      --ring: #3b82f6;
+      --card: #0f141b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --maxw: 1200px;
+    }
+    @media (prefers-color-scheme: light) {
+      :root{
+        --bg: #f7f8fb;
+        --bg-soft: #ffffff;
+        --text: #0b1220;
+        --muted: #4b5563;
+        --accent: #6d28d9;
+        --accent-2: #0891b2;
+        --btn-text: #ffffff;
+        --ring: #2563eb;
+        --card: #ffffff;
+        --shadow: 0 10px 30px rgba(2,6,23,.08);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background:
+        radial-gradient(1200px 800px at 85% -10%, rgba(124,58,237,.25), transparent 60%),
+        radial-gradient(1200px 800px at -10% 90%, rgba(34,211,238,.2), transparent 60%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-soft) 100%);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: .2px;
+    }
+    .logo {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: var(--shadow);
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      margin-left: 18px;
+      font-weight: 600;
+    }
+    nav a:focus-visible, .btn:focus-visible, .social a:focus-visible {
+      outline: 3px solid var(--ring);
+      outline-offset: 2px;
+      border-radius: 8px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 36px;
+      align-items: center;
+      padding: 64px 0 88px;
+    }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; padding: 36px 0 56px; }
+    }
+
+    .kicker {
+      color: var(--accent-2);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: .8rem;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3.5rem);
+      line-height: 1.1;
+      margin: 0 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      margin: 0 0 24px;
+    }
+
+    .cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 14px 18px;
+      transition: transform .08s ease, box-shadow .2s ease, background .2s ease, color .2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      will-change: transform;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: var(--btn-text);
+      box-shadow: var(--shadow);
+    }
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid rgba(148,163,184,.35);
+    }
+    .btn-ghost:hover { background: rgba(148,163,184,.08); }
+
+    .social {
+      margin-top: 22px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: .95rem;
+    }
+    .social a {
+      color: var(--muted);
+      text-decoration: none;
+      border: 1px dashed rgba(148,163,184,.35);
+      padding: 6px 10px;
+      border-radius: 10px;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .social a:hover {
+      background: rgba(148,163,184,.08);
+      color: var(--text);
+      border-color: rgba(148,163,184,.5);
+    }
+
+    .card {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(148,163,184,.22);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero-media {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+    .avatar {
+      width: 140px; height: 140px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      padding: 3px;
+      box-shadow: var(--shadow);
+    }
+    .avatar img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+      display: block;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat h3 {
+      margin: 2px 0 2px;
+      font-size: 1.4rem;
+    }
+    .stat p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* Visually-hidden for a11y */
+    .sr-only {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden; clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap; border: 0; padding: 0; margin: -1px;
+    }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">Skip to content</a>
+
+  <header class="container" role="banner">
+    <a class="brand" href="/" aria-label="Home">
+      <span class="logo" aria-hidden="true"></span>
+      <span>Your Name</span>
+    </a>
+    <nav aria-label="Primary">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main" class="container hero" role="main">
+    <!-- Left: Copy & CTAs -->
+    <section aria-labelledby="intro-heading">
+      <p class="kicker">Designer • Developer • Problem Solver</p>
+      <h1 id="intro-heading">Hi, I’m <span style="color:var(--accent-2)">Your Name</span>.<br> I build delightful, accessible digital products.</h1>
+      <p class="subtitle">
+        I specialize in crafting human-centered experiences with clean code and purposeful design.
+        Currently exploring <strong>React</strong>, <strong>Next.js</strong>, and <strong>design systems</strong>.
+      </p>
+      <div class="cta">
+        <a class="btn btn-primary" href="mailto:you@example.com" aria-label="Email me">
+          <span>Contact Me</span>
+        </a>
+        <a class="btn btn-ghost" href="#projects" aria-label="View my projects">
+          <span>View Projects</span>
+        </a>
+      </div>
+      <div class="social" aria-label="Social links">
+        <span>Find me on:</span>
+        <a href="https://github.com/yourhandle" rel="me noopener" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/yourhandle" rel="me noopener" target="_blank">LinkedIn</a>
+        <a href="https://x.com/yourhandle" rel="me noopener" target="_blank">X/Twitter</a>
+        <a href="https://your.blog" rel="me noopener" target="_blank">Blog</a>
+      </div>
+    </section>
+
+    <!-- Right: Avatar, quick stats -->
+    <aside class="hero-media" aria-label="Profile summary">
+      <div class="avatar" aria-hidden="true">
+        <!-- Replace with your headshot -->
+        <img src="https://images.unsplash.com/photo-1544723795-3fb6469f5b39?q=80&w=600&auto=format&fit=crop" alt="Portrait of Your Name">
+      </div>
+
+      <div class="card">
+        <p style="margin:0 0 8px; color:var(--muted)">Currently</p>
+        <p style="margin:0"><strong>Open to internships and freelance</strong> in front-end and product design.</p>
+      </div>
+
+      <div class="stats">
+        <div class="card stat" role="group" aria-label="Experience">
+          <h3>12+</h3>
+          <p>Projects</p>
+        </div>
+        <div class="card stat" role="group" aria-label="Skills">
+          <h3>8</h3>
+          <p>Core Skills</p>
+        </div>
+        <div class="card stat" role="group" aria-label="Impact">
+          <h3>3</h3>
+          <p>Case Studies</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Example sections to scroll to -->
+  <section id="projects" class="container" aria-labelledby="projects-heading" style="padding-bottom:64px;">
+    <h2 id="projects-heading">Featured Projects</h2>
+    <p style="color:var(--muted)">Add your project cards here…</p>
+  </section>
+
+  <section id="about" class="container" aria-labelledby="about-heading" style="padding-bottom:64px;">
+    <h2 id="about-heading">About Me</h2>
+    <p style="color:var(--muted)">Your bio, values, tools, and how you work…</p>
+  </section>
+
+  <section id="contact" class="container" aria-labelledby="contact-heading" style="padding-bottom:64px;">
+    <h2 id="contact-heading">Contact</h2>
+    <p style="color:var(--muted)">Share an email form or direct links…</p>
+  </section>
+
+  <footer class="container" role="contentinfo" style="padding:36px 24px 64px; color:var(--muted);">
+    © <span id="y"></span> Your Name. All rights reserved.
+  </footer>
+
+  <script>
+    // Auto-update footer year
+    document.getElementById('y').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
